@@ -3,104 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CYBERYELLOW | Standoff 2</title>
+    <title>XFORZ TEAM | Official Esports Portal</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #0a0a0c;
-            --bg-card: #141418;
-            --bg-hover: #1d1d24;
+            --bg-main: #070709;
+            --bg-card: #111116;
             --accent: #ffd000;
             --accent-glow: rgba(255, 208, 0, 0.35);
             --text-main: #ffffff;
-            --text-muted: #9a9aa6;
+            --text-muted: #8e8e9e;
             --win: #00e676;
-            --loss: #ff3d57;
+            --loss: #ff2e4c;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-        body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 208, 0, 0.09) 0%, transparent 40%),
+                linear-gradient(rgba(255, 208, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 208, 0, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
         header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 70px;
-            background: rgba(10, 10, 12, 0.94); backdrop-filter: blur(10px);
+            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+            background: rgba(7, 7, 9, 0.92); backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 208, 0, 0.25);
             display: flex; align-items: center; justify-content: space-between;
-            padding: 0 25px; z-index: 1000;
+            padding: 0 20px; z-index: 1000;
         }
-        .logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 21px; font-weight: 900; letter-spacing: 2px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
         .logo span { color: var(--accent); text-shadow: 0 0 15px var(--accent-glow); }
-        .burger-btn { width: 34px; height: 24px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; z-index: 1100; }
+        .logo-tag { font-size: 10px; background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 900; }
+        .burger-btn { width: 32px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; z-index: 1100; }
         .burger-btn span { display: block; height: 3px; width: 100%; background: var(--accent); border-radius: 3px; transition: 0.3s; }
-        .burger-btn.active span:nth-child(1) { transform: translateY(10.5px) rotate(45deg); }
+        .burger-btn.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
         .burger-btn.active span:nth-child(2) { opacity: 0; }
-        .burger-btn.active span:nth-child(3) { transform: translateY(-10.5px) rotate(-45deg); }
+        .burger-btn.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
         .nav-drawer {
-            position: fixed; top: 0; right: -310px; width: 290px; height: 100vh;
-            background: #111115; border-left: 2px solid var(--accent);
-            padding: 90px 20px 30px; display: flex; flex-direction: column; gap: 10px;
-            transition: 0.3s ease; z-index: 1050; box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100vh;
+            background: #0d0d12; border-left: 2px solid var(--accent);
+            padding: 85px 20px 30px; display: flex; flex-direction: column; gap: 10px;
+            transition: 0.3s ease; z-index: 1050; box-shadow: -15px 0 40px rgba(0,0,0,0.9);
         }
         .nav-drawer.open { right: 0; }
-        .nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; z-index: 1020; }
+        .nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; z-index: 1020; }
         .nav-overlay.show { display: block; }
         .nav-item {
-            background: transparent; border: 1px solid transparent; color: #fff;
-            text-align: left; padding: 14px 16px; font-size: 15px; font-weight: 700;
-            text-transform: uppercase; border-radius: 8px; cursor: pointer; transition: 0.2s;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            color: #fff; text-align: left; padding: 14px 16px; font-size: 14px; font-weight: 700;
+            text-transform: uppercase; border-radius: 8px; cursor: pointer; transition: 0.25s;
         }
-        .nav-item:hover, .nav-item.active { background: rgba(255, 208, 0, 0.12); border-color: var(--accent); color: var(--accent); }
-        main { max-width: 1100px; margin: 95px auto 90px; padding: 0 20px; }
-        .section { display: none; animation: fadeIn 0.3s ease; }
+        .nav-item:hover, .nav-item.active { background: rgba(255, 208, 0, 0.16); border-color: var(--accent); color: var(--accent); }
+        main { max-width: 1120px; margin: 88px auto 90px; padding: 0 16px; }
+        .section { display: none; animation: slideUp 0.35s ease; }
         .section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .section-title { font-size: 26px; font-weight: 900; text-transform: uppercase; margin-bottom: 22px; padding-left: 14px; border-left: 4px solid var(--accent); }
-        .hero {
-            background: linear-gradient(135deg, #16161c 0%, #0d0d10 100%);
-            border: 1px solid rgba(255, 208, 0, 0.25); border-radius: 16px; padding: 36px 28px; margin-bottom: 28px;
+        @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 22px; }
+        @media (max-width: 768px) { .hero-grid { grid-template-columns: 1fr; } }
+        .hero-box {
+            background: linear-gradient(145deg, #15151d 0%, #0b0b0f 100%);
+            border: 1px solid rgba(255, 208, 0, 0.3); border-radius: 16px;
+            padding: 24px 20px; position: relative; overflow: hidden;
         }
-        .hero h1 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
-        .hero h1 span { color: var(--accent); }
-        .hero p { color: var(--text-muted); font-size: 15px; max-width: 600px; line-height: 1.5; margin-bottom: 20px; }
-        .btn-accent {
-            background: var(--accent); color: #000; border: none; padding: 12px 22px;
-            font-weight: 800; font-size: 13px; text-transform: uppercase; border-radius: 8px;
-            cursor: pointer; text-decoration: none; display: inline-block; transition: 0.2s;
-        }
+        .hero-box::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent); box-shadow: 0 0 15px var(--accent); }
+        .hero-box h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(20px, 5.2vw, 32px); font-weight: 900; line-height: 1.25; text-transform: uppercase; margin-bottom: 12px; }
+        .hero-box h1 span { color: var(--accent); }
+        .hero-box p { color: var(--text-muted); font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+        .next-match-box { background: #111117; border: 1px solid rgba(255, 208, 0, 0.25); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+        .nm-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+        .live-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-right: 6px; box-shadow: 0 0 10px var(--accent); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .nm-teams { font-size: 19px; font-weight: 900; text-align: center; margin: 14px 0; }
+        .nm-teams span { color: var(--accent); margin: 0 6px; }
+        .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+        .cd-item { background: #191922; padding: 8px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
+        .cd-num { font-family: 'Orbitron', sans-serif; font-size: 17px; font-weight: 900; color: var(--accent); }
+        .cd-lbl { font-size: 9px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; }
+        .stat-pill { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 12px 8px; text-align: center; }
+        .stat-val { font-family: 'Orbitron', sans-serif; font-size: clamp(17px, 4vw, 23px); font-weight: 900; color: var(--accent); }
+        .stat-name { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; font-weight: 700; }
+        .btn-accent { background: var(--accent); color: #000; border: none; padding: 11px 18px; font-weight: 800; font-size: 12px; text-transform: uppercase; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.25s; }
         .btn-accent:hover { box-shadow: 0 0 18px var(--accent-glow); transform: translateY(-2px); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-        .card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; transition: 0.25s; }
-        .card:hover { border-color: var(--accent); background: var(--bg-hover); transform: translateY(-3px); }
-        .badge { display: inline-block; background: rgba(255,208,0,0.15); color: var(--accent); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; margin-bottom: 10px; }
-        .player-nick { font-size: 21px; font-weight: 900; margin-bottom: 4px; }
-        .player-name { color: var(--text-muted); font-size: 13px; margin-bottom: 12px; }
-        .stats-mini { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; font-size: 13px; color: var(--text-muted); }
-        .stats-mini b { color: var(--accent); }
-        .match-row { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px 22px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-        .match-teams { font-size: 17px; font-weight: 800; }
-        .match-meta { color: var(--text-muted); font-size: 13px; margin-top: 3px; }
-        .match-score { font-size: 20px; font-weight: 900; padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,0.05); }
-        .score-win { color: var(--win); border: 1px solid rgba(0,230,118,0.3); }
-        .score-loss { color: var(--loss); border: 1px solid rgba(255,61,87,0.3); }
-        .news-card { background: var(--bg-card); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
-        .news-date { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 5px; }
-        .news-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
-        .news-text { color: var(--text-muted); line-height: 1.5; font-size: 14px; }
-        .gear-btn { position: fixed; bottom: 22px; right: 22px; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #000; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 0 20px var(--accent-glow); z-index: 1200; transition: 0.3s; }
-        .gear-btn:hover { transform: rotate(90deg); }
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 15px; z-index: 2000; }
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: clamp(17px, 4.5vw, 23px); font-weight: 900; text-transform: uppercase; margin-bottom: 18px; padding-left: 12px; border-left: 4px solid var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+        .player-card { background: linear-gradient(180deg, #16161e 0%, #0f0f14 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; transition: 0.3s; }
+        .player-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+        .p-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .p-avatar { width: 50px; height: 50px; border-radius: 12px; background: #1e1e28; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 18px; color: var(--accent); object-fit: cover; flex-shrink: 0; }
+        .badge { display: inline-block; background: rgba(255,208,0,0.14); color: var(--accent); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; margin-bottom: 4px; }
+        .player-nick { font-size: 19px; font-weight: 900; }
+        .stats-mini { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; font-size: 12px; color: var(--text-muted); }
+        .stats-mini b { color: var(--accent); font-size: 12px; }
+        .p-link { color: #fff; background: rgba(255,255,255,0.08); padding: 4px 9px; border-radius: 6px; text-decoration: none; font-size: 11px; font-weight: 700; }
+        .filters { display: flex; gap: 8px; margin-bottom: 14px; }
+        .filter-btn { background: #15151c; border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(255,208,0,0.1); }
+        .match-row { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .match-teams { font-size: 15px; font-weight: 800; }
+        .match-meta { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
+        .match-score { font-family: 'Orbitron', sans-serif; font-size: 17px; font-weight: 900; padding: 5px 12px; border-radius: 8px; }
+        .score-win { color: var(--win); background: rgba(0,230,118,0.08); border: 1px solid rgba(0,230,118,0.3); }
+        .score-loss { color: var(--loss); background: rgba(255,46,76,0.08); border: 1px solid rgba(255,46,76,0.3); }
+        .news-card { background: var(--bg-card); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+        .news-date { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+        .news-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+        .news-text { color: var(--text-muted); line-height: 1.5; font-size: 13px; }
+        .gear-btn { position: fixed; bottom: 20px; right: 20px; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #000; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 0 22px var(--accent-glow); z-index: 1200; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 2000; }
         .modal.open { display: flex; }
-        .modal-content { background: #141419; border: 1px solid var(--accent); border-radius: 14px; width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 22px; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .modal-content { background: #121218; border: 1px solid var(--accent); border-radius: 14px; width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 18px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
         .close-modal { background: none; border: none; color: #999; font-size: 26px; cursor: pointer; }
-        .admin-group { margin-bottom: 18px; background: #0d0d11; padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
-        .admin-group h4 { color: var(--accent); margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
-        input, select, textarea { width: 100%; background: #181820; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; }
-        .btn-small { padding: 6px 12px; font-size: 12px; border-radius: 6px; cursor: pointer; font-weight: 700; border: none; }
+        .admin-group { margin-bottom: 14px; background: #0a0a0e; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
+        .admin-group h4 { color: var(--accent); margin-bottom: 8px; font-size: 12px; text-transform: uppercase; }
+        input, select, textarea { width: 100%; background: #171720; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 9px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
+        .btn-small { padding: 5px 10px; font-size: 11px; border-radius: 6px; cursor: pointer; font-weight: 700; border: none; }
         .btn-danger { background: var(--loss); color: #fff; }
-        .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
+        .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; }
     </style>
 </head>
 <body>
     <header>
-        <div class="logo" onclick="switchTab('roster', document.querySelectorAll('.nav-item')[0])">CYBER<span>YELLOW</span></div>
+        <div class="logo" onclick="switchTab('roster', document.querySelectorAll('.nav-item')[0])">
+            XFORZ<span>TEAM</span> <div class="logo-tag">SO2</div>
+        </div>
         <div class="burger-btn" id="burgerBtn" onclick="toggleMenu()">
             <span></span><span></span><span></span>
         </div>
@@ -110,16 +141,37 @@
     <nav class="nav-drawer" id="navDrawer">
         <button class="nav-item active" onclick="switchTab('roster', this)">Состав команды</button>
         <button class="nav-item" onclick="switchTab('matches', this)">Статистика матчей</button>
-        <button class="nav-item" onclick="switchTab('news', this)">Новости</button>
+        <button class="nav-item" onclick="switchTab('news', this)">Новости клуба</button>
         <button class="nav-item" onclick="switchTab('staff', this)">Персонал</button>
         <button class="nav-item" onclick="switchTab('partner', this)">Сотрудничество</button>
     </nav>
 
     <main>
-        <div class="hero">
-            <h1>Киберспортивный клуб <span>Standoff 2</span></h1>
-            <p>Официальный портал команды: актуальный ростер, результаты праков и турниров, свежие анонсы и контакты для сотрудничества.</p>
-            <button class="btn-accent" onclick="switchTab('matches', document.querySelectorAll('.nav-item')[1])">Смотреть матчи</button>
+        <div class="hero-grid">
+            <div class="hero-box">
+                <h1>КИБЕРСПОРТИВНЫЙ КЛУБ <span>XFORZ</span></h1>
+                <p>Официальный портал состава по Standoff 2. Актуальный ростер, история праков и турниров, свежие анонсы и контакты.</p>
+                <button class="btn-accent" onclick="switchTab('matches', document.querySelectorAll('.nav-item')[1])">История матчей</button>
+            </div>
+            <div class="next-match-box">
+                <div class="nm-header">
+                    <span><span class="live-dot"></span>БЛИЖАЙШИЙ МАТЧ</span>
+                    <span id="nmTournament">PRACC / 5X5</span>
+                </div>
+                <div class="nm-teams">XFORZ <span>VS</span> <b id="nmOpponent">MAVERICK</b></div>
+                <div class="countdown">
+                    <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Дней</div></div>
+                    <div class="cd-item"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Часов</div></div>
+                    <div class="cd-item"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Мин</div></div>
+                    <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Сек</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-pill"><div class="stat-val" id="statTotalMatches">0</div><div class="stat-name">Всего игр</div></div>
+            <div class="stat-pill"><div class="stat-val" id="statWinrate">0%</div><div class="stat-name">Винрейт</div></div>
+            <div class="stat-pill"><div class="stat-val" id="statAvg">22.4</div><div class="stat-name">Средний AVG</div></div>
         </div>
 
         <section id="roster" class="section active">
@@ -128,7 +180,12 @@
         </section>
 
         <section id="matches" class="section">
-            <h2 class="section-title">Статистика матчей и праков</h2>
+            <h2 class="section-title">Статистика матчей</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterMatches('all', this)">Все матчи</button>
+                <button class="filter-btn" onclick="filterMatches('win', this)">Победы</button>
+                <button class="filter-btn" onclick="filterMatches('loss', this)">Поражения</button>
+            </div>
             <div id="matchesList"></div>
         </section>
 
@@ -144,80 +201,87 @@
 
         <section id="partner" class="section">
             <h2 class="section-title">Сотрудничество и праки</h2>
-            <div class="card" style="max-width: 600px;">
-                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 18px;">
-                    Открыты для предложений от спонсоров, турнирных организаторов, а также для тренировочных матчей (праков) с сильными составами.
+            <div class="player-card" style="max-width: 600px;">
+                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; font-size: 13px;">
+                    Команда <b>XFORZ TEAM</b> открыта для спонсорских предложений, участия в турнирах и тренировочных матчей (праков).
                 </p>
-                <p style="margin-bottom: 10px;"><b>Telegram менеджера:</b> @your_telegram</p>
-                <p style="margin-bottom: 20px;"><b>Почта:</b> contact@yourteam.ru</p>
-                <a href="https://t.me" target="_blank" class="btn-accent">Связаться в Telegram</a>
+                <p style="margin-bottom: 8px; font-size: 13px;"><b>Telegram менеджера:</b> @xforz_manager</p>
+                <p style="margin-bottom: 18px; font-size: 13px;"><b>Почта:</b> contact@xforz.ru</p>
+                <a href="https://t.me" target="_blank" class="btn-accent">Написать в Telegram</a>
             </div>
         </section>
     </main>
 
-    <button class="gear-btn" onclick="openAdmin()" title="Панель управления">⚙️</button>
+    <button class="gear-btn" onclick="openAdmin()">⚙️</button>
 
     <div class="modal" id="adminModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Панель управления (Real-Time)</h3>
+                <h3>Управление XFORZ TEAM</h3>
                 <button class="close-modal" onclick="closeAdmin()">×</button>
             </div>
-
             <div class="admin-group">
-                <h4>Добавить матч / прак</h4>
-                <input type="text" id="mOpponent" placeholder="Соперник (например: Maverick)">
-                <input type="text" id="mScore" placeholder="Счет (например: 13:8)">
-                <input type="text" id="mMap" placeholder="Карта и турнир (например: Breeze | Pracc)">
-                <select id="mResult">
-                    <option value="win">Победа</option>
-                    <option value="loss">Поражение</option>
-                </select>
-                <button class="btn-accent" onclick="addMatch()">Добавить матч</button>
-                <div id="adminMatchesList" style="margin-top: 10px;"></div>
+                <h4>Таймер матча и AVG клуба</h4>
+                <input type="text" id="setNmOpp" placeholder="Соперник">
+                <input type="text" id="setNmTour" placeholder="Турнир / Формат">
+                <input type="datetime-local" id="setNmDate">
+                <input type="text" id="setClubAvg" placeholder="Средний AVG команды">
+                <button class="btn-accent" onclick="updateWidgets()">Обновить виджеты</button>
             </div>
-
+            <div class="admin-group">
+                <h4>Добавить матч</h4>
+                <input type="text" id="mOpponent" placeholder="Соперник">
+                <input type="text" id="mScore" placeholder="Счет (13:8)">
+                <input type="text" id="mMap" placeholder="Карта и турнир">
+                <select id="mResult"><option value="win">Победа</option><option value="loss">Поражение</option></select>
+                <button class="btn-accent" onclick="addMatch()">Добавить матч</button>
+                <div id="adminMatchesList" style="margin-top: 8px;"></div>
+            </div>
             <div class="admin-group">
                 <h4>Добавить игрока</h4>
-                <input type="text" id="pNick" placeholder="Никнейм игрока">
-                <input type="text" id="pRole" placeholder="Роль (Entry, IGL, AWP, Support)">
-                <input type="text" id="pAvg" placeholder="Статистика (например: 24.5 AVG | 1.40 K/D)">
-                <button class="btn-accent" onclick="addPlayer()">Добавить в состав</button>
-                <div id="adminPlayersList" style="margin-top: 10px;"></div>
+                <input type="text" id="pNick" placeholder="Никнейм">
+                <input type="text" id="pRole" placeholder="Роль">
+                <input type="text" id="pAvg" placeholder="Статистика (22.4 AVG)">
+                <input type="text" id="pTg" placeholder="Ссылка на ТГ (необязательно)">
+                <input type="text" id="pImg" placeholder="Ссылка на фото (необязательно)">
+                <button class="btn-accent" onclick="addPlayer()">Добавить игрока</button>
+                <div id="adminPlayersList" style="margin-top: 8px;"></div>
             </div>
-
             <div class="admin-group">
                 <h4>Добавить новость</h4>
-                <input type="text" id="nTitle" placeholder="Заголовок новости">
-                <textarea id="nText" rows="3" placeholder="Текст новости"></textarea>
+                <input type="text" id="nTitle" placeholder="Заголовок">
+                <textarea id="nText" rows="2" placeholder="Текст"></textarea>
                 <button class="btn-accent" onclick="addNews()">Опубликовать</button>
-                <div id="adminNewsList" style="margin-top: 10px;"></div>
+                <div id="adminNewsList" style="margin-top: 8px;"></div>
             </div>
-
             <div class="admin-group">
                 <h4>Добавить персонал</h4>
-                <input type="text" id="sNick" placeholder="Ник или имя">
-                <input type="text" id="sRole" placeholder="Должность (CEO, Менеджер, Дизайнер)">
-                <button class="btn-accent" onclick="addStaff()">Добавить сотрудника</button>
-                <div id="adminStaffList" style="margin-top: 10px;"></div>
+                <input type="text" id="sNick" placeholder="Ник / Имя">
+                <input type="text" id="sRole" placeholder="Должность">
+                <button class="btn-accent" onclick="addStaff()">Добавить</button>
+                <div id="adminStaffList" style="margin-top: 8px;"></div>
             </div>
-
             <div class="admin-group">
-                <h4>Выгрузка для GitHub</h4>
-                <p style="font-size: 12px; color: #999; margin-bottom: 10px;">Нажми кнопку ниже, чтобы скачать обновленный index.html с твоими правками и залить его на GitHub для всех пользователей.</p>
-                <button class="btn-accent" onclick="exportHTML()">Скачать обновленный index.html</button>
+                <h4>Сохранение для GitHub</h4>
+                <button class="btn-accent" onclick="exportHTML()">Скачать index.html</button>
                 <button class="btn-small btn-danger" style="margin-left: 8px;" onclick="resetData()">Сбросить</button>
             </div>
         </div>
     </div>
     <script>
         const defaultData = {
+            widget: {
+                opponent: "MAVERICK",
+                tournament: "PRACC / 5X5",
+                date: new Date(Date.now() + 86400000).toISOString().slice(0, 16),
+                clubAvg: "22.4"
+            },
             players: [
-                { nick: "Guavik", role: "Entry Fragger", stats: "22.4 AVG | 1.35 K/D" },
-                { nick: "Artem", role: "IGL / Captain", stats: "25.1 AVG | 1.48 K/D" },
-                { nick: "Player 3", role: "AWP / Sniper", stats: "19.8 AVG | 1.24 K/D" },
-                { nick: "Player 4", role: "Lurker", stats: "18.5 AVG | 1.18 K/D" },
-                { nick: "Player 5", role: "Support", stats: "17.2 AVG | 1.12 K/D" }
+                { nick: "Guavik", role: "Entry Fragger", stats: "22.4 AVG | 1.35 K/D", tg: "https://t.me", img: "" },
+                { nick: "Artem", role: "IGL / Captain", stats: "25.1 AVG | 1.48 K/D", tg: "https://t.me", img: "" },
+                { nick: "Player 3", role: "AWP / Sniper", stats: "19.8 AVG | 1.24 K/D", tg: "https://t.me", img: "" },
+                { nick: "Player 4", role: "Lurker", stats: "18.5 AVG | 1.18 K/D", tg: "https://t.me", img: "" },
+                { nick: "Player 5", role: "Support", stats: "17.2 AVG | 1.12 K/D", tg: "https://t.me", img: "" }
             ],
             matches: [
                 { opponent: "Maverick Mix", score: "13:9", map: "Breeze | Pracc", result: "win" },
@@ -225,150 +289,115 @@
                 { opponent: "Zero Gravity", score: "10:13", map: "Rust | VK Cup", result: "loss" }
             ],
             news: [
-                { date: "06.12.2026", title: "Запуск официального сайта!", text: "Добро пожаловать на портал нашей команды. Следите за матчами, составом и новостями." }
+                { date: "06.12.2026", title: "Обновление портала XFORZ TEAM!", text: "Запущен обновленный сайт с таймером матчей, винрейтом и карточками игроков." }
             ],
             staff: [
-                { nick: "Founder", role: "CEO / Основатель" },
+                { nick: "Founder", role: "CEO / Основатель XFORZ" },
                 { nick: "Manager", role: "Менеджер по пракам и медиа" }
             ]
         };
 
-        let siteData = JSON.parse(localStorage.getItem('esportsSiteData')) || defaultData;
+        let siteData = JSON.parse(localStorage.getItem('xforzSiteData')) || defaultData;
+        let currentFilter = 'all';
 
         function saveData() {
-            localStorage.setItem('esportsSiteData', JSON.stringify(siteData));
+            localStorage.setItem('xforzSiteData', JSON.stringify(siteData));
             renderAll();
         }
 
         function renderAll() {
-            document.getElementById('rosterGrid').innerHTML = siteData.players.map(p => `
-                <div class="card">
-                    <span class="badge">${p.role}</span>
-                    <div class="player-nick">${p.nick}</div>
-                    <div class="player-name">Основной состав Standoff 2</div>
-                    <div class="stats-mini"><span>Статистика:</span> <b>${p.stats}</b></div>
-                </div>`).join('');
+            document.getElementById('nmOpponent').innerText = siteData.widget.opponent;
+            document.getElementById('nmTournament').innerText = siteData.widget.tournament;
+            document.getElementById('statAvg').innerText = siteData.widget.clubAvg;
 
-            document.getElementById('matchesList').innerHTML = siteData.matches.map(m => `
-                <div class="match-row">
-                    <div>
-                        <div class="match-teams">CYBERYELLOW <span style="color:var(--accent)">VS</span> ${m.opponent}</div>
-                        <div class="match-meta">${m.map}</div>
-                    </div>
-                    <div class="match-score ${m.result === 'win' ? 'score-win' : 'score-loss'}">${m.score}</div>
-                </div>`).join('');
+            const total = siteData.matches.length;
+            const wins = siteData.matches.filter(m => m.result === 'win').length;
+            document.getElementById('statTotalMatches').innerText = total;
+            document.getElementById('statWinrate').innerText = (total > 0 ? Math.round((wins / total) * 100) : 0) + "%";
 
-            document.getElementById('newsList').innerHTML = siteData.news.map(n => `
-                <div class="news-card">
-                    <div class="news-date">${n.date}</div>
-                    <div class="news-title">${n.title}</div>
-                    <div class="news-text">${n.text}</div>
-                </div>`).join('');
+            document.getElementById('rosterGrid').innerHTML = siteData.players.map(p => {
+                const av = p.img ? `<img src="${p.img}" class="p-avatar">` : `<div class="p-avatar">${p.nick.slice(0,2).toUpperCase()}</div>`;
+                return `<div class="player-card"><div class="p-top">${av}<div><span class="badge">${p.role}</span><div class="player-nick">${p.nick}</div></div></div><div class="stats-mini"><div><span>Стата:</span> <b>${p.stats}</b></div>${p.tg ? `<a href="${p.tg}" target="_blank" class="p-link">TG ↗</a>` : ''}</div></div>`;
+            }).join('');
 
-            document.getElementById('staffGrid').innerHTML = siteData.staff.map(s => `
-                <div class="card">
-                    <span class="badge">STAFF</span>
-                    <div class="player-nick">${s.nick}</div>
-                    <div class="player-name">${s.role}</div>
-                </div>`).join('');
+            const filtered = currentFilter === 'all' ? siteData.matches : siteData.matches.filter(m => m.result === currentFilter);
+            document.getElementById('matchesList').innerHTML = filtered.map(m => `<div class="match-row"><div><div class="match-teams">XFORZ <span style="color:var(--accent)">VS</span> ${m.opponent}</div><div class="match-meta">${m.map}</div></div><div class="match-score ${m.result === 'win' ? 'score-win' : 'score-loss'}">${m.score}</div></div>`).join('');
 
-            document.getElementById('adminMatchesList').innerHTML = siteData.matches.map((m, i) => `
-                <div class="admin-list-item"><span>vs ${m.opponent} (${m.score})</span>
-                <button class="btn-small btn-danger" onclick="delItem('matches', ${i})">Удалить</button></div>`).join('');
+            document.getElementById('newsList').innerHTML = siteData.news.map(n => `<div class="news-card"><div class="news-date">${n.date}</div><div class="news-title">${n.title}</div><div class="news-text">${n.text}</div></div>`).join('');
+            document.getElementById('staffGrid').innerHTML = siteData.staff.map(s => `<div class="player-card"><span class="badge">STAFF</span><div class="player-nick">${s.nick}</div><div style="color:var(--text-muted);font-size:12px;margin-top:6px;">${s.role}</div></div>`).join('');
 
-            document.getElementById('adminPlayersList').innerHTML = siteData.players.map((p, i) => `
-                <div class="admin-list-item"><span>${p.nick} — ${p.role}</span>
-                <button class="btn-small btn-danger" onclick="delItem('players', ${i})">Удалить</button></div>`).join('');
-
-            document.getElementById('adminNewsList').innerHTML = siteData.news.map((n, i) => `
-                <div class="admin-list-item"><span>${n.title}</span>
-                <button class="btn-small btn-danger" onclick="delItem('news', ${i})">Удалить</button></div>`).join('');
-
-            document.getElementById('adminStaffList').innerHTML = siteData.staff.map((s, i) => `
-                <div class="admin-list-item"><span>${s.nick} (${s.role})</span>
-                <button class="btn-small btn-danger" onclick="delItem('staff', ${i})">Удалить</button></div>`).join('');
+            document.getElementById('adminMatchesList').innerHTML = siteData.matches.map((m, i) => `<div class="admin-list-item"><span>vs ${m.opponent} (${m.score})</span><button class="btn-small btn-danger" onclick="delItem('matches', ${i})">Удалить</button></div>`).join('');
+            document.getElementById('adminPlayersList').innerHTML = siteData.players.map((p, i) => `<div class="admin-list-item"><span>${p.nick}</span><button class="btn-small btn-danger" onclick="delItem('players', ${i})">Удалить</button></div>`).join('');
+            document.getElementById('adminNewsList').innerHTML = siteData.news.map((n, i) => `<div class="admin-list-item"><span>${n.title}</span><button class="btn-small btn-danger" onclick="delItem('news', ${i})">Удалить</button></div>`).join('');
+            document.getElementById('adminStaffList').innerHTML = siteData.staff.map((s, i) => `<div class="admin-list-item"><span>${s.nick}</span><button class="btn-small btn-danger" onclick="delItem('staff', ${i})">Удалить</button></div>`).join('');
         }
 
-        function toggleMenu() {
-            document.getElementById('burgerBtn').classList.toggle('active');
-            document.getElementById('navDrawer').classList.toggle('open');
-            document.getElementById('navOverlay').classList.toggle('show');
-        }
+        setInterval(() => {
+            const diff = Math.max(0, new Date(siteData.widget.date).getTime() - Date.now());
+            document.getElementById('cdDays').innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cdHours').innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('cdMins').innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('cdSecs').innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        }, 1000);
 
-        function switchTab(id, btn) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            if (document.getElementById('navDrawer').classList.contains('open')) toggleMenu();
-        }
+        function filterMatches(type, btn) { currentFilter = type; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderAll(); }
+        function toggleMenu() { document.getElementById('burgerBtn').classList.toggle('active'); document.getElementById('navDrawer').classList.toggle('open'); document.getElementById('navOverlay').classList.toggle('show'); }
+        function switchTab(id, btn) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); if (document.getElementById('navDrawer').classList.contains('open')) toggleMenu(); }
 
         function openAdmin() {
-            const pass = prompt("Пароль админа (по умолчанию 1234):");
-            if (pass === "1234") document.getElementById('adminModal').classList.add('open');
-            else if (pass !== null) alert("Неверный пароль");
+            if (prompt("Пароль (1234):") === "1234") {
+                document.getElementById('setNmOpp').value = siteData.widget.opponent;
+                document.getElementById('setNmTour').value = siteData.widget.tournament;
+                document.getElementById('setNmDate').value = siteData.widget.date;
+                document.getElementById('setClubAvg').value = siteData.widget.clubAvg;
+                document.getElementById('adminModal').classList.add('open');
+            }
         }
-
         function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
-
-        function addMatch() {
-            const opponent = document.getElementById('mOpponent').value.trim();
-            const score = document.getElementById('mScore').value.trim();
-            const map = document.getElementById('mMap').value.trim();
-            const result = document.getElementById('mResult').value;
-            if (!opponent || !score) return alert("Заполни соперника и счет");
-            siteData.matches.unshift({ opponent, score, map: map || "Standoff 2", result });
-            document.getElementById('mOpponent').value = '';
-            document.getElementById('mScore').value = '';
-            document.getElementById('mMap').value = '';
-            saveData();
+        function updateWidgets() {
+            siteData.widget = {
+                opponent: document.getElementById('setNmOpp').value || "TBD",
+                tournament: document.getElementById('setNmTour').value || "PRACC",
+                date: document.getElementById('setNmDate').value || siteData.widget.date,
+                clubAvg: document.getElementById('setClubAvg').value || "20.0"
+            };
+            saveData(); alert("Обновлено!");
         }
-
+        function addMatch() {
+            const opponent = document.getElementById('mOpponent').value.trim(), score = document.getElementById('mScore').value.trim();
+            if (!opponent || !score) return alert("Заполни поля");
+            siteData.matches.unshift({ opponent, score, map: document.getElementById('mMap').value.trim() || "Standoff 2", result: document.getElementById('mResult').value });
+            document.getElementById('mOpponent').value = ''; document.getElementById('mScore').value = ''; document.getElementById('mMap').value = ''; saveData();
+        }
         function addPlayer() {
             const nick = document.getElementById('pNick').value.trim();
-            const role = document.getElementById('pRole').value.trim();
-            const stats = document.getElementById('pAvg').value.trim();
             if (!nick) return alert("Введи ник");
-            siteData.players.push({ nick, role: role || "Rifler", stats: stats || "20.0 AVG" });
-            document.getElementById('pNick').value = '';
-            document.getElementById('pRole').value = '';
-            document.getElementById('pAvg').value = '';
-            saveData();
+            siteData.players.push({ nick, role: document.getElementById('pRole').value.trim() || "Rifler", stats: document.getElementById('pAvg').value.trim() || "20.0 AVG", tg: document.getElementById('pTg').value.trim(), img: document.getElementById('pImg').value.trim() });
+            document.getElementById('pNick').value = ''; document.getElementById('pRole').value = ''; document.getElementById('pAvg').value = ''; document.getElementById('pTg').value = ''; document.getElementById('pImg').value = ''; saveData();
         }
-
         function addNews() {
-            const title = document.getElementById('nTitle').value.trim();
-            const text = document.getElementById('nText').value.trim();
-            if (!title || !text) return alert("Заполни заголовок и текст");
+            const title = document.getElementById('nTitle').value.trim(), text = document.getElementById('nText').value.trim();
+            if (!title || !text) return alert("Заполни поля");
             siteData.news.unshift({ date: new Date().toLocaleDateString('ru-RU'), title, text });
-            document.getElementById('nTitle').value = '';
-            document.getElementById('nText').value = '';
-            saveData();
+            document.getElementById('nTitle').value = ''; document.getElementById('nText').value = ''; saveData();
         }
-
         function addStaff() {
             const nick = document.getElementById('sNick').value.trim();
-            const role = document.getElementById('sRole').value.trim();
-            if (!nick) return alert("Введи имя или ник");
-            siteData.staff.push({ nick, role: role || "Staff" });
-            document.getElementById('sNick').value = '';
-            document.getElementById('sRole').value = '';
-            saveData();
+            if (!nick) return alert("Введи имя");
+            siteData.staff.push({ nick, role: document.getElementById('sRole').value.trim() || "Staff" });
+            document.getElementById('sNick').value = ''; document.getElementById('sRole').value = ''; saveData();
         }
-
         function delItem(key, i) { siteData[key].splice(i, 1); saveData(); }
-
         function resetData() {
-            if (confirm("Сбросить все изменения?")) {
-                localStorage.removeItem('esportsSiteData');
+            if (confirm("Сбросить всё?")) {
+                localStorage.removeItem('xforzSiteData');
                 location.reload();
             }
         }
 
         function exportHTML() {
             let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-            const updated = "const defaultData = " + JSON.stringify(siteData, null, 4) + ";";
-            html = html.replace(/const defaultData = [\s\S]*?;\n/, updated + "\n");
+            html = html.replace(/const defaultData = [\s\S]*?;\n/, "const defaultData = " + JSON.stringify(siteData, null, 4) + ";\n");
             const a = document.createElement("a");
             a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
             a.download = "index.html";
