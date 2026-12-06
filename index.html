@@ -185,3 +185,100 @@ rnd();
 </script>
 </body>
 </html>
+.xbtn{background:none;border:none;color:#999;font-size:26px;cursor:pointer}
+.agrp{margin-bottom:12px;background:#0a0a0e;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+.agrp h4{color:var(--acc);margin-bottom:8px;font-size:12px;text-transform:uppercase}
+input,select,textarea{width:100%;background:#171720;border:1px solid rgba(255,255,255,.15);color:#fff;padding:9px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.bsm{padding:5px 9px;font-size:11px;border-radius:5px;cursor:pointer;font-weight:700;border:none;background:var(--loss);color:#fff}
+.aitem{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" onclick="tab('roster',document.querySelectorAll('.nav-btn')[0])"><img src="logo.png" alt="X" onerror="this.style.display='none'"><div>XFORZ<span>TEAM</span></div></div>
+<div class="burger" id="brg" onclick="menu()"><span></span><span></span><span></span></div>
+</header>
+<div class="ticker"><div class="ticker-inner" id="tickerTxt">⚡ XFORZ TEAM STANDOFF 2 • ОТКРЫТ НАБОР В АКАДЕМИЮ • ИЩЕМ ПРАКИ НА ВЕЧЕР ⚡</div></div>
+<div class="overlay" id="ovl" onclick="menu()"></div>
+<nav class="drawer" id="drw">
+<button class="nav-btn active" onclick="tab('roster',this)">Состав команды</button>
+<button class="nav-btn" onclick="tab('matches',this)">Статистика матчей</button>
+<button class="nav-btn" onclick="tab('news',this)">Новости клуба</button>
+<button class="nav-btn" onclick="tab('staff',this)">Персонал</button>
+<button class="nav-btn" onclick="tab('tryouts',this)">Заявка в состав</button>
+<button class="nav-btn" onclick="tab('partner',this)">Сотрудничество</button>
+</nav>
+<main>
+<div class="hero-grid">
+<div class="hero"><h1>КИБЕРСПОРТИВНЫЙ КЛУБ <span>XFORZ</span></h1><p>Официальный портал состава по Standoff 2. Актуальный ростер, детальная статистика матчей с разбором K/D и заявки в академию.</p><button class="btn" onclick="tab('matches',document.querySelectorAll('.nav-btn')[1])">История матчей</button></div>
+<div class="nm-box"><div class="nm-head"><span><span class="dot"></span>БЛИЖАЙШИЙ МАТЧ</span><span id="nmTour">PRACC / 5X5</span></div><div class="nm-vs">XFORZ <span>VS</span> <b id="nmOpp">MAVERICK</b></div><div class="cd"><div class="cd-i"><div class="cd-n" id="cdD">00</div><div class="cd-l">Дней</div></div><div class="cd-i"><div class="cd-n" id="cdH">00</div><div class="cd-l">Часов</div></div><div class="cd-i"><div class="cd-n" id="cdM">00</div><div class="cd-l">Мин</div></div><div class="cd-i"><div class="cd-n" id="cdS">00</div><div class="cd-l">Сек</div></div></div></div>
+</div>
+<div class="stats-bar">
+<div class="pill"><div class="s-val" id="stTot">0</div><div class="s-lbl">Всего игр</div></div>
+<div class="pill"><div class="s-val" id="stWr">0%</div><div class="s-lbl">Винрейт</div><div class="wr-wrap"><div class="wr-fill" id="wrBar" style="width:50%"></div></div></div>
+<div class="pill"><div class="s-val" id="stAvg">22.4</div><div class="s-lbl">Средний AVG</div></div>
+</div>
+<section id="roster" class="sec active"><h2 class="sec-title">Активный состав</h2><div class="grid" id="rGrid"></div></section>
+<section id="matches" class="sec"><h2 class="sec-title">Статистика матчей</h2><div class="filters"><button class="fbtn active" onclick="flt('all',this)">Все</button><button class="fbtn" onclick="flt('win',this)">Победы</button><button class="fbtn" onclick="flt('loss',this)">Поражения</button></div><div id="mList"></div></section>
+<section id="news" class="sec"><h2 class="sec-title">Новости команды</h2><div id="nList"></div></section>
+<section id="staff" class="sec"><h2 class="sec-title">Персонал и руководство</h2><div class="grid" id="sGrid"></div></section>
+<section id="tryouts" class="sec"><h2 class="sec-title">Заявка в команду / Академию</h2><div class="rcard" style="max-width:560px;padding:18px"><p style="color:var(--mut);font-size:13px;margin-bottom:14px">Заполни анкету, чтобы попасть на тест-праки в XFORZ TEAM:</p><input id="tNick" placeholder="Твой игровой ник"><input id="tAge" placeholder="Возраст"><input id="tDev" placeholder="Девайс и FPS (напр. iPhone 13 / 120 FPS)"><input id="tAvg" placeholder="AVG на Faceit / в праках"><input id="tTg" placeholder="Твой Telegram (@username)"><button class="btn" onclick="sendTryout()">Отправить заявку в Telegram</button></div></section>
+<section id="partner" class="sec"><h2 class="sec-title">Сотрудничество и праки</h2><div class="rcard" style="max-width:560px;padding:18px"><p style="color:var(--mut);font-size:13px;margin-bottom:14px">Открыты к предложениям от спонсоров, турниров и тренировочным матчам (пракам).</p><p style="font-size:13px;margin-bottom:14px"><b>Telegram менеджера:</b> <span id="tgShow">@xforz_manager</span></p><button class="btn" onclick="openTg()">Написать в Telegram</button></div></section>
+</main>
+<div class="modal" id="mdModal" onclick="if(event.target===this)this.classList.remove('open')"><div class="mcont"><div class="mhead"><h3 id="mdTitle">Матч</h3><button class="xbtn" onclick="document.getElementById('mdModal').classList.remove('open')">×</button></div><div id="mdBody"></div></div></div>
+<button class="gear" onclick="adm()">⚙️</button>
+<div class="modal" id="admModal"><div class="mcont">
+<div class="mhead"><h3>Панель XFORZ TEAM</h3><button class="xbtn" onclick="document.getElementById('admModal').classList.remove('open')">×</button></div>
+<div class="agrp"><h4>Таймер, AVG, Бегущая строка и ТГ</h4><input id="sOpp" placeholder="Соперник"><input id="sTour" placeholder="Турнир"><input type="datetime-local" id="sDate"><input id="sAvg" placeholder="Средний AVG"><input id="sTick" placeholder="Текст бегущей строки"><input id="sTg" placeholder="Юзернейм ТГ (без @)"><button class="btn" onclick="updW()">Сохранить</button></div>
+<div class="agrp"><h4>Добавить матч (K/D считается сам)</h4><input id="mOpp" placeholder="Соперник"><input id="mScr" placeholder="Счет (13:9)"><select id="mMap"><option>Breeze</option><option>Rust</option><option>Sandstone</option><option>Hanami</option><option>Province</option><option>Zone 9</option><option>Dune</option></select><input id="mTr" placeholder="Турнир / Pracc"><select id="mRes"><option value="win">Победа</option><option value="loss">Поражение</option></select><textarea id="mOur" rows="3" placeholder="XFORZ (Ник Киллы Ассисты Смерти):&#10;Linsize 24 5 11"></textarea><textarea id="mEnm" rows="3" placeholder="Соперник (Ник Киллы Ассисты Смерти):&#10;Enemy1 16 3 18"></textarea><input type="file" id="mFile" accept="image/*"><button class="btn" onclick="addM()">Добавить матч</button><div id="amList" style="margin-top:8px"></div></div>
+<div class="agrp"><h4>Добавить игрока</h4><input id="pN" placeholder="Ник"><input id="pR" placeholder="Роль"><input id="pA" placeholder="Стата"><input id="pT" placeholder="Юзернейм ТГ (без @)"><input id="pI" placeholder="Фото (пусто = джерси)"><button class="btn" onclick="addP()">Добавить</button><div id="apList" style="margin-top:8px"></div></div>
+<div class="agrp"><h4>Новости и Персонал</h4><input id="nT" placeholder="Заголовок новости"><textarea id="nB" rows="2" placeholder="Текст"></textarea><button class="btn" onclick="addN()" style="margin-bottom:10px">Опубликовать</button><input id="stN" placeholder="Ник сотрудника"><input id="stR" placeholder="Должность"><button class="btn" onclick="addS()">Добавить персонал</button><div id="anList" style="margin-top:8px"></div><div id="asList" style="margin-top:8px"></div></div>
+<div class="agrp"><h4>Выгрузка для GitHub</h4><button class="btn" onclick="expHTML()">Скачать index.html</button><button class="bsm" style="margin-left:8px" onclick="rst()">Сброс</button></div>
+</div></div>
+<script>
+const maps={Breeze:"breeze.jpg",Rust:"rust.jpg",Sandstone:"sandstone.jpg",Hanami:"hanami.jpg",Province:"province.jpg","Zone 9":"zone9.jpg",Dune:"dune.jpg"};
+const sil='<svg class="sil" viewBox="0 0 200 220"><circle cx="100" cy="56" r="28" fill="#0d0d12" stroke="#ffd000" stroke-width="1.5" stroke-opacity=".4"/><path d="M86 80 L114 80 L118 98 L82 98 Z" fill="#0b0b0f"/><path d="M35 125 C38 102,65 94,84 94 L100 112 L116 94 C135 94,162 102,165 125 L178 220 L22 220 Z" fill="#13131a" stroke="#ffd000" stroke-width="1.8"/><path d="M84 94 L100 114 L116 94 L110 94 L100 106 L90 94 Z" fill="#ffd000"/><path d="M36 122 L56 105 L64 135 L30 148 Z" fill="#ffd000" opacity=".85"/><path d="M164 122 L144 105 L136 135 L170 148 Z" fill="#ffd000" opacity=".85"/><text x="100" y="158" fill="#ffd000" font-family="Orbitron,sans-serif" font-weight="900" font-size="16" text-anchor="middle" letter-spacing="2">XFORZ</text></svg>';
+function prs(t){if(!t)return[];return t.trim().split('\n').map(l=>{const p=l.trim().split(/\s+/);if(p.length<4)return null;const d=parseInt(p.pop())||1,a=parseInt(p.pop())||0,k=parseInt(p.pop())||0;return{nick:p.join(' '),k,a,d,kd:(k/(d===0?1:d)).toFixed(2)}}).filter(Boolean)}
+const defData={
+w:{opp:"MAVERICK",tour:"PRACC / 5X5",date:new Date(Date.now()+86400000).toISOString().slice(0,16),avg:"22.4",tick:"⚡ XFORZ TEAM STANDOFF 2 • ОТКРЫТ НАБОР В АКАДЕМИЮ • ИЩЕМ ПРАКИ НА ВЕЧЕР ⚡",tg:"xforz_manager"},
+p:[{nick:"Linsize",role:"Entry Fragger",st:"22.4 AVG | 1.35 K/D",tg:"",img:""},{nick:"Artem",role:"IGL / Captain",st:"25.1 AVG | 1.48 K/D",tg:"",img:""},{nick:"Player 3",role:"AWP / Sniper",st:"19.8 AVG | 1.24 K/D",tg:"",img:""},{nick:"Player 4",role:"Lurker",st:"18.5 AVG | 1.18 K/D",tg:"",img:""},{nick:"Player 5",role:"Support",st:"17.2 AVG | 1.12 K/D",tg:"",img:""}],
+m:[{opp:"Maverick Mix",scr:"13:9",map:"Breeze",tr:"Pracc 5x5",res:"win",img:"",our:[{nick:"Linsize",k:24,a:4,d:12,kd:"2.00"},{nick:"Artem",k:22,a:6,d:14,kd:"1.57"}],enm:[{nick:"Enemy 1",k:17,a:2,d:19,kd:"0.89"}]}],
+n:[{d:"06.12.2026",t:"Официальный запуск портала XFORZ TEAM!",b:"Добавлены силуэты игроков в джерси, полоска винрейта, заявки в академию и детальный таб K/D."}],
+s:[{nick:"Founder",role:"CEO / Основатель XFORZ",img:""},{nick:"Manager",role:"Менеджер по пракам",img:""}]
+};
+let db=JSON.parse(localStorage.getItem('xforzV5'))||defData,cf='all';
+function sv(){localStorage.setItem('xforzV5',JSON.stringify(db));rnd()}
+function rnd(){
+document.getElementById('nmOpp').innerText=db.w.opp;document.getElementById('nmTour').innerText=db.w.tour;document.getElementById('stAvg').innerText=db.w.avg;document.getElementById('tickerTxt').innerText=db.w.tick;
+document.getElementById('tgShow').innerText='@'+db.w.tg.replace('@','');
+const tot=db.m.length,wins=db.m.filter(x=>x.res==='win').length,wr=tot>0?Math.round((wins/tot)*100):0;
+document.getElementById('stTot').innerText=tot;document.getElementById('stWr').innerText=wr+"%";document.getElementById('wrBar').style.width=wr+"%";
+document.getElementById('rGrid').innerHTML=db.p.map(x=>`<div class="rcard"><div class="stage">${x.img?`<img src="${x.img}">`:sil}</div><div class="cbody"><span class="badge">${x.role}</span><div class="nick">${x.nick}</div><div class="smini"><div>Стата: <b>${x.st}</b></div>${x.tg?`<a href="tg://resolve?domain=${x.tg.replace('@','')}" class="plink">TG ↗</a>`:''}</div></div></div>`).join('');
+document.getElementById('mList').innerHTML=db.m.map((x,i)=>({...x,i})).filter(x=>cf==='all'||x.res===cf).map(x=>`<div class="mcard" onclick="openM(${x.i})"><img src="${maps[x.map]||'breeze.jpg'}" class="mmap" onerror="this.style.display='none'"><div class="mcnt"><div><div class="mteams">XFORZ <span style="color:var(--acc)">VS</span> ${x.opp}</div><div class="mmeta">${x.map} • ${x.tr}</div><div class="mhint">Нажми для просмотра K/D таба ↗</div></div><div class="mscore ${x.res==='win'?'swin':'sloss'}">${x.scr}</div></div></div>`).join('');
+document.getElementById('nList').innerHTML=db.n.map(x=>`<div class="ncard"><div style="font-size:11px;color:var(--acc);font-weight:700;margin-bottom:4px">${x.d}</div><div style="font-size:17px;font-weight:800;margin-bottom:5px">${x.t}</div><div style="color:var(--mut);font-size:13px">${x.b}</div></div>`).join('');
+document.getElementById('sGrid').innerHTML=db.s.map(x=>`<div class="rcard"><div class="stage">${x.img?`<img src="${x.img}">`:sil}</div><div class="cbody"><span class="badge">STAFF</span><div class="nick">${x.nick}</div><div style="color:var(--mut);font-size:13px">${x.role}</div></div></div>`).join('');
+document.getElementById('amList').innerHTML=db.m.map((x,i)=>`<div class="aitem"><span>vs ${x.opp} (${x.scr})</span><button class="bsm" onclick="del('m',${i})">Удалить</button></div>`).join('');
+document.getElementById('apList').innerHTML=db.p.map((x,i)=>`<div class="aitem"><span>${x.nick}</span><button class="bsm" onclick="del('p',${i})">Удалить</button></div>`).join('');
+document.getElementById('anList').innerHTML=db.n.map((x,i)=>`<div class="aitem"><span>${x.t}</span><button class="bsm" onclick="del('n',${i})">Удалить</button></div>`).join('');
+document.getElementById('asList').innerHTML=db.s.map((x,i)=>`<div class="aitem"><span>${x.nick}</span><button class="bsm" onclick="del('s',${i})">Удалить</button></div>`).join('');
+}
+function openM(i){const x=db.m[i];document.getElementById('mdTitle').innerHTML=`XFORZ <span style="color:var(--acc)">${x.scr}</span> ${x.opp}`;const tb=(t,l)=>!l||!l.length?'':`<h4 style="color:var(--acc);font-size:12px;margin-top:8px">${t}</h4><table class="sbtbl"><tr><th>Ник</th><th>K</th><th>A</th><th>D</th><th>K/D</th></tr>${l.map(p=>`<tr><td>${p.nick}</td><td>${p.k}</td><td>${p.a}</td><td>${p.d}</td><td style="color:${parseFloat(p.kd)>=1?'var(--win)':'var(--loss)'}">${p.kd}</td></tr>`).join('')}</table>`;document.getElementById('mdBody').innerHTML=tb("XFORZ TEAM",x.our)+tb(x.opp,x.enm)+(x.img?`<img src="${x.img}" style="width:100%;border-radius:10px;margin-top:10px">`:'');document.getElementById('mdModal').classList.add('open')}
+setInterval(()=>{const d=Math.max(0,new Date(db.w.date).getTime()-Date.now());document.getElementById('cdD').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('cdH').innerText=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('cdM').innerText=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('cdS').innerText=String(Math.floor((d%60000)/1000)).padStart(2,'0')},1000);
+function flt(t,b){cf=t;document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');rnd()}
+function menu(){document.getElementById('brg').classList.toggle('active');document.getElementById('drw').classList.toggle('open');document.getElementById('ovl').classList.toggle('show')}
+function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');if(document.getElementById('drw').classList.contains('open'))menu()}
+function openTg(){window.location.href='tg://resolve?domain='+db.w.tg.replace('@','')}
+function sendTryout(){const n=document.getElementById('tNick').value,a=document.getElementById('tAge').value,d=document.getElementById('tDev').value,v=document.getElementById('tAvg').value,t=document.getElementById('tTg').value;if(!n||!t)return alert("Укажи ник и Telegram!");const txt=encodeURIComponent(`Заявка в XFORZ TEAM:\nНик: ${n}\nВозраст: ${a}\nДевайс: ${d}\nAVG: ${v}\nТГ: ${t}`);window.location.href='tg://msg_url?url=&text='+txt}
+function adm(){if(prompt("Пароль (1234):")==="1234"){document.getElementById('sOpp').value=db.w.opp;document.getElementById('sTour').value=db.w.tour;document.getElementById('sDate').value=db.w.date;document.getElementById('sAvg').value=db.w.avg;document.getElementById('sTick').value=db.w.tick;document.getElementById('sTg').value=db.w.tg;document.getElementById('admModal').classList.add('open')}}
+function updW(){db.w={opp:document.getElementById('sOpp').value||"TBD",tour:document.getElementById('sTour').value||"PRACC",date:document.getElementById('sDate').value||db.w.date,avg:document.getElementById('sAvg').value||"20.0",tick:document.getElementById('sTick').value||db.w.tick,tg:document.getElementById('sTg').value||"xforz_manager"};sv();alert("Сохранено!")}
+function addM(){const opp=document.getElementById('mOpp').value.trim(),scr=document.getElementById('mScr').value.trim();if(!opp||!scr)return alert("Заполни поля");const f=document.getElementById('mFile'),go=(img)=>{db.m.unshift({opp,scr,map:document.getElementById('mMap').value,tr:document.getElementById('mTr').value||"Pracc",res:document.getElementById('mRes').value,our:prs(document.getElementById('mOur').value),enm:prs(document.getElementById('mEnm').value),img});document.getElementById('mOpp').value='';document.getElementById('mScr').value='';document.getElementById('mOur').value='';document.getElementById('mEnm').value='';f.value='';sv()};if(f.files&&f.files[0]){const r=new FileReader();r.onload=e=>go(e.target.result);r.readAsDataURL(f.files[0])}else go("")}
+function addP(){const nick=document.getElementById('pN').value.trim();if(!nick)return;db.p.push({nick,role:document.getElementById('pR').value||"Rifler",st:document.getElementById('pA').value||"20.0 AVG",tg:document.getElementById('pT').value,img:document.getElementById('pI').value});document.getElementById('pN').value='';sv()}
+function addN(){const t=document.getElementById('nT').value.trim(),b=document.getElementById('nB').value.trim();if(!t||!b)return;db.n.unshift({d:new Date().toLocaleDateString('ru-RU'),t,b});document.getElementById('nT').value='';document.getElementById('nB').value='';sv()}
+function addS(){const nick=document.getElementById('stN').value.trim();if(!nick)return;db.s.push({nick,role:document.getElementById('stR').value||"Staff",img:""});document.getElementById('stN').value='';sv()}
+function del(k,i){db[k].splice(i,1);sv()}
+function rst(){if(confirm("Сбросить?")){localStorage.removeItem('xforzV5');location.reload()}}
+function expHTML(){let h="<!DOCTYPE html>\n"+document.documentElement.outerHTML;h=h.replace(/const defData=\{[\s\S]*?};\n/,"const defData="+JSON.stringify(db)+";\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download="index.html";a.click()}
+rnd();
+</script>
+</body>
+</html>
