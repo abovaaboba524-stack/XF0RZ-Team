@@ -12,7 +12,7 @@
             --accent: #ffd000;
             --accent-glow: rgba(255, 208, 0, 0.35);
             --text-main: #ffffff;
-            --text-muted: #8e8e9e;
+            --text-muted: #9a9aa8;
             --win: #00e676;
             --loss: #ff2e4c;
         }
@@ -89,8 +89,8 @@
         .stat-pill { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 14px 10px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
         .stat-val { font-family: 'Orbitron', sans-serif; font-size: clamp(17px, 4vw, 23px); font-weight: 900; color: var(--accent); }
         .stat-name { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; font-weight: 700; }
-        .wr-bar-wrap { width: 100%; height: 8px; background: var(--loss); border-radius: 6px; overflow: hidden; margin-top: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
-        .wr-bar-fill { height: 100%; background: var(--win); transition: width 0.5s ease; box-shadow: 0 0 8px rgba(0, 230, 118, 0.6); }
+        .wr-bar-wrap { width: 100%; height: 8px; background: var(--loss); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+        .wr-bar-fill { height: 100%; background: var(--win); transition: width 0.5s ease; }
 
         .btn-accent { background: var(--accent); color: #000; border: none; padding: 11px 18px; font-weight: 800; font-size: 12px; text-transform: uppercase; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.25s; }
         .btn-accent:hover { box-shadow: 0 0 18px var(--accent-glow); transform: translateY(-2px); }
@@ -98,38 +98,57 @@
 
         /* ROSTER & STAFF JERSEY CARDS */
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-        .roster-card {
-            background: linear-gradient(180deg, #16161f 0%, #0d0d12 100%);
-            border: 1px solid rgba(255, 208, 0, 0.2); border-radius: 16px;
-            overflow: hidden; transition: 0.3s; display: flex; flex-direction: column;
-        }
-        .roster-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.75); }
-        .jersey-stage {
-            height: 190px; width: 100%;
-            background: radial-gradient(circle at 50% 35%, rgba(255, 208, 0, 0.16) 0%, #0a0a0e 75%);
-            display: flex; align-items: flex-end; justify-content: center;
-            position: relative; border-bottom: 1px solid rgba(255, 208, 0, 0.15); overflow: hidden;
-        }
+        .roster-card { background: linear-gradient(180deg, #16161f 0%, #0d0d12 100%); border: 1px solid rgba(255, 208, 0, 0.2); border-radius: 16px; overflow: hidden; transition: 0.3s; display: flex; flex-direction: column; }
+        .roster-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .jersey-stage { height: 185px; width: 100%; background: radial-gradient(circle at 50% 35%, rgba(255, 208, 0, 0.16) 0%, #0a0a0e 75%); display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid rgba(255, 208, 0, 0.15); overflow: hidden; }
         .jersey-stage img { width: 100%; height: 100%; object-fit: cover; }
-        .silhouette-svg { width: 155px; height: 175px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.9)); }
+        .silhouette-svg { width: 150px; height: 170px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.9)); }
         .card-body { padding: 16px; }
         .badge { display: inline-block; background: rgba(255,208,0,0.14); color: var(--accent); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; margin-bottom: 6px; }
-        .player-nick { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .player-nick { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; margin-bottom: 4px; }
         .staff-role-text { color: var(--text-muted); font-size: 13px; margin-bottom: 10px; }
         .stats-mini { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; margin-top: 8px; font-size: 12px; color: var(--text-muted); }
         .stats-mini b { color: var(--accent); font-size: 12px; }
         .p-link { color: #000; background: var(--accent); padding: 4px 10px; border-radius: 6px; text-decoration: none; font-size: 11px; font-weight: 800; }
 
-        /* MATCHES, NEWS & MODAL */
+        /* MAP BACKGROUND MATCH CARDS */
         .filters { display: flex; gap: 8px; margin-bottom: 14px; }
         .filter-btn { background: #15151c; border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(255,208,0,0.1); }
-        .match-row { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-        .match-teams { font-size: 15px; font-weight: 800; }
-        .match-meta { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
-        .match-score { font-family: 'Orbitron', sans-serif; font-size: 17px; font-weight: 900; padding: 5px 12px; border-radius: 8px; }
-        .score-win { color: var(--win); background: rgba(0,230,118,0.08); border: 1px solid rgba(0,230,118,0.3); }
-        .score-loss { color: var(--loss); background: rgba(255,46,76,0.08); border: 1px solid rgba(255,46,76,0.3); }
+        .match-card-bg {
+            position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12); cursor: pointer; transition: 0.3s;
+            background: #13131a; min-height: 96px; display: flex; align-items: center;
+        }
+        .match-card-bg:hover { border-color: var(--accent); transform: scale(1.01); box-shadow: 0 8px 25px rgba(0,0,0,0.7); }
+        .match-map-img {
+            position: absolute; top: 0; right: 0; width: 65%; height: 100%;
+            object-fit: cover; opacity: 0.48;
+            mask-image: linear-gradient(to right, transparent 0%, black 55%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 55%);
+            pointer-events: none;
+        }
+        .match-content {
+            position: relative; z-index: 2; width: 100%; padding: 18px 20px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+            background: linear-gradient(90deg, rgba(11,11,15,0.95) 35%, rgba(11,11,15,0.35) 100%);
+        }
+        .match-teams { font-size: 16px; font-weight: 900; text-shadow: 0 2px 6px #000; }
+        .match-meta { color: #d0d0dc; font-size: 12px; margin-top: 4px; font-weight: 600; }
+        .match-tap-hint { color: var(--accent); font-size: 11px; font-weight: 700; margin-top: 4px; }
+        .match-score { font-family: 'Orbitron', sans-serif; font-size: 19px; font-weight: 900; padding: 6px 14px; border-radius: 8px; backdrop-filter: blur(6px); }
+        .score-win { color: var(--win); background: rgba(0,230,118,0.15); border: 1px solid rgba(0,230,118,0.45); }
+        .score-loss { color: var(--loss); background: rgba(255,46,76,0.15); border: 1px solid rgba(255,46,76,0.45); }
+
+        /* SCOREBOARD MODAL */
+        .sb-table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12px; }
+        .sb-table th { text-align: left; color: var(--text-muted); padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 11px; text-transform: uppercase; }
+        .sb-table td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 700; }
+        .sb-kd-high { color: var(--win); }
+        .sb-kd-low { color: var(--loss); }
+        .sb-screenshot { width: 100%; border-radius: 10px; border: 1px solid rgba(255,208,0,0.3); margin-top: 10px; }
+
+        /* NEWS & GEAR MODAL */
         .news-card { background: var(--bg-card); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
         .news-date { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
         .news-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
@@ -137,7 +156,7 @@
         .gear-btn { position: fixed; bottom: 20px; right: 20px; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #000; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 0 22px var(--accent-glow); z-index: 1200; }
         .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 2000; }
         .modal.open { display: flex; }
-        .modal-content { background: #121218; border: 1px solid var(--accent); border-radius: 14px; width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 18px; }
+        .modal-content { background: #121218; border: 1px solid var(--accent); border-radius: 14px; width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 18px; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
         .close-modal { background: none; border: none; color: #999; font-size: 26px; cursor: pointer; }
         .admin-group { margin-bottom: 14px; background: #0a0a0e; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
@@ -148,191 +167,32 @@
         .admin-list-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; }
     </style>
 </head>
-<body>
-    <header>
-        <div class="logo" onclick="switchTab('roster', document.querySelectorAll('.nav-item')[0])">
-            <img src="logo.png" alt="XFORZ" onerror="this.style.display='none'">
-            <div>XFORZ<span>TEAM</span></div>
-        </div>
-        <div class="burger-btn" id="burgerBtn" onclick="toggleMenu()">
-            <span></span><span></span><span></span>
-        </div>
-    </header>
-
-    <div class="nav-overlay" id="navOverlay" onclick="toggleMenu()"></div>
-    <nav class="nav-drawer" id="navDrawer">
-        <button class="nav-item active" onclick="switchTab('roster', this)">Состав команды</button>
-        <button class="nav-item" onclick="switchTab('matches', this)">Статистика матчей</button>
-        <button class="nav-item" onclick="switchTab('news', this)">Новости клуба</button>
-        <button class="nav-item" onclick="switchTab('staff', this)">Персонал</button>
-        <button class="nav-item" onclick="switchTab('partner', this)">Сотрудничество</button>
-    </nav>
-
-    <main>
-        <div class="hero-grid">
-            <div class="hero-box">
-                <h1>КИБЕРСПОРТИВНЫЙ КЛУБ <span>XFORZ</span></h1>
-                <p>Официальный портал состава по Standoff 2. Актуальный ростер, история праков и турниров, свежие анонсы и контакты.</p>
-                <button class="btn-accent" onclick="switchTab('matches', document.querySelectorAll('.nav-item')[1])">История матчей</button>
-            </div>
-            <div class="next-match-box">
-                <div class="nm-header">
-                    <span><span class="live-dot"></span>БЛИЖАЙШИЙ МАТЧ</span>
-                    <span id="nmTournament">PRACC / 5X5</span>
-                </div>
-                <div class="nm-teams">XFORZ <span>VS</span> <b id="nmOpponent">MAVERICK</b></div>
-                <div class="countdown">
-                    <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Дней</div></div>
-                    <div class="cd-item"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Часов</div></div>
-                    <div class="cd-item"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Мин</div></div>
-                    <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Сек</div></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="stats-bar">
-            <div class="stat-pill">
-                <div class="stat-val" id="statTotalMatches">0</div>
-                <div class="stat-name">Всего игр</div>
-            </div>
-            <div class="stat-pill">
-                <div class="stat-val" id="statWinrate">0%</div>
-                <div class="stat-name">Винрейт</div>
-                <div class="wr-bar-wrap" title="Зеленый — победы, Красный — поражения">
-                    <div class="wr-bar-fill" id="wrBarFill" style="width: 50%;"></div>
-                </div>
-            </div>
-            <div class="stat-pill">
-                <div class="stat-val" id="statAvg">22.4</div>
-                <div class="stat-name">Средний AVG</div>
-            </div>
-        </div>
-
-        <section id="roster" class="section active">
-            <h2 class="section-title">Активный состав</h2>
-            <div class="grid" id="rosterGrid"></div>
-        </section>
-
-        <section id="matches" class="section">
-            <h2 class="section-title">Статистика матчей</h2>
-            <div class="filters">
-                <button class="filter-btn active" onclick="filterMatches('all', this)">Все матчи</button>
-                <button class="filter-btn" onclick="filterMatches('win', this)">Победы</button>
-                <button class="filter-btn" onclick="filterMatches('loss', this)">Поражения</button>
-            </div>
-            <div id="matchesList"></div>
-        </section>
-
-        <section id="news" class="section">
-            <h2 class="section-title">Новости команды</h2>
-            <div id="newsList"></div>
-        </section>
-
-        <section id="staff" class="section">
-            <h2 class="section-title">Персонал и руководство</h2>
-            <div class="grid" id="staffGrid"></div>
-        </section>
-
-        <section id="partner" class="section">
-            <h2 class="section-title">Сотрудничество и праки</h2>
-            <div class="roster-card" style="max-width: 600px; padding: 20px;">
-                <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; font-size: 13px;">
-                    Команда <b>XFORZ TEAM</b> открыта для спонсорских предложений, участия в турнирах и тренировочных матчей (праков).
-                </p>
-                <p style="margin-bottom: 8px; font-size: 13px;"><b>Telegram менеджера:</b> @xforz_manager</p>
-                <p style="margin-bottom: 18px; font-size: 13px;"><b>Почта:</b> contact@xforz.ru</p>
-                <a href="https://t.me" target="_blank" class="btn-accent">Написать в Telegram</a>
-            </div>
-        </section>
-    </main>
-
-    <button class="gear-btn" onclick="openAdmin()">⚙️</button>
-
-    <div class="modal" id="adminModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Управление XFORZ TEAM</h3>
-                <button class="close-modal" onclick="closeAdmin()">×</button>
-            </div>
-            <div class="admin-group">
-                <h4>Таймер матча и AVG клуба</h4>
-                <input type="text" id="setNmOpp" placeholder="Соперник">
-                <input type="text" id="setNmTour" placeholder="Турнир / Формат">
-                <input type="datetime-local" id="setNmDate">
-                <input type="text" id="setClubAvg" placeholder="Средний AVG команды">
-                <button class="btn-accent" onclick="updateWidgets()">Обновить виджеты</button>
-            </div>
-            <div class="admin-group">
-                <h4>Добавить матч</h4>
-                <input type="text" id="mOpponent" placeholder="Соперник">
-                <input type="text" id="mScore" placeholder="Счет (13:8)">
-                <input type="text" id="mMap" placeholder="Карта и турнир">
-                <select id="mResult"><option value="win">Победа</option><option value="loss">Поражение</option></select>
-                <button class="btn-accent" onclick="addMatch()">Добавить матч</button>
-                <div id="adminMatchesList" style="margin-top: 8px;"></div>
-            </div>
-            <div class="admin-group">
-                <h4>Добавить игрока</h4>
-                <input type="text" id="pNick" placeholder="Никнейм (напр. Linsize)">
-                <input type="text" id="pRole" placeholder="Роль">
-                <input type="text" id="pAvg" placeholder="Статистика (22.4 AVG)">
-                <input type="text" id="pTg" placeholder="Ссылка на ТГ (необязательно)">
-                <input type="text" id="pImg" placeholder="Ссылка на фото (оставь пустым для силуэта в джерси)">
-                <button class="btn-accent" onclick="addPlayer()">Добавить игрока</button>
-                <div id="adminPlayersList" style="margin-top: 8px;"></div>
-            </div>
-            <div class="admin-group">
-                <h4>Добавить новость</h4>
-                <input type="text" id="nTitle" placeholder="Заголовок">
-                <textarea id="nText" rows="2" placeholder="Текст"></textarea>
-                <button class="btn-accent" onclick="addNews()">Опубликовать</button>
-                <div id="adminNewsList" style="margin-top: 8px;"></div>
-            </div>
-            <div class="admin-group">
-                <h4>Добавить персонал</h4>
-                <input type="text" id="sNick" placeholder="Ник / Имя">
-                <input type="text" id="sRole" placeholder="Должность">
-                <input type="text" id="sImg" placeholder="Ссылка на фото (оставь пустым для силуэта в джерси)">
-                <button class="btn-accent" onclick="addStaff()">Добавить</button>
-                <div id="adminStaffList" style="margin-top: 8px;"></div>
-            </div>
-            <div class="admin-group">
-                <h4>Сохранение для GitHub</h4>
-                <button class="btn-accent" onclick="exportHTML()">Скачать index.html</button>
-                <button class="btn-small btn-danger" style="margin-left: 8px;" onclick="resetData()">Сбросить</button>
-            </div>
-        </div>
-    </div>
     <script>
+        const mapImages = { "Breeze": "breeze.jpg", "Rust": "rust.jpg", "Sandstone": "sandstone.jpg", "Hanami": "hanami.jpg", "Province": "province.jpg", "Zone 9": "zone9.jpg", "Dune": "dune.jpg" };
+
         const jerseySilhouetteSVG = `
         <svg class="silhouette-svg" viewBox="0 0 200 220" xmlns="http://w3.org">
-            <defs>
-                <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#1a1a22"/>
-                    <stop offset="100%" stop-color="#09090c"/>
-                </linearGradient>
-            </defs>
-            <!-- Темный силуэт головы и шеи -->
             <circle cx="100" cy="56" r="28" fill="#0d0d12" stroke="#ffd000" stroke-width="1.5" stroke-opacity="0.4"/>
             <path d="M86 80 L114 80 L118 98 L82 98 Z" fill="#0b0b0f"/>
-            <!-- Киберспортивное джерси -->
-            <path d="M35 125 C38 102, 65 94, 84 94 L100 112 L116 94 C135 94, 162 102, 165 125 L178 220 L22 220 Z" fill="url(#jerseyGrad)" stroke="#ffd000" stroke-width="1.8"/>
-            <!-- Желтые вставки на плечах и воротнике -->
+            <path d="M35 125 C38 102, 65 94, 84 94 L100 112 L116 94 C135 94, 162 102, 165 125 L178 220 L22 220 Z" fill="#13131a" stroke="#ffd000" stroke-width="1.8"/>
             <path d="M84 94 L100 114 L116 94 L110 94 L100 106 L90 94 Z" fill="#ffd000"/>
             <path d="M36 122 L56 105 L64 135 L30 148 Z" fill="#ffd000" opacity="0.85"/>
             <path d="M164 122 L144 105 L136 135 L170 148 Z" fill="#ffd000" opacity="0.85"/>
-            <!-- Надпись XFORZ на груди джерси -->
             <text x="100" y="158" fill="#ffd000" font-family="Orbitron, sans-serif" font-weight="900" font-size="16" text-anchor="middle" letter-spacing="2">XFORZ</text>
-            <rect x="78" y="166" width="44" height="3" rx="1.5" fill="#ffd000" opacity="0.6"/>
         </svg>`;
 
+        function parseStatsLines(text) {
+            if (!text) return [];
+            return text.trim().split('\n').map(line => {
+                const parts = line.trim().split(/\s+/);
+                if (parts.length < 4) return null;
+                const d = parseInt(parts.pop()) || 1, a = parseInt(parts.pop()) || 0, k = parseInt(parts.pop()) || 0;
+                return { nick: parts.join(' '), k, a, d, kd: (k / (d === 0 ? 1 : d)).toFixed(2) };
+            }).filter(Boolean);
+        }
+
         const defaultData = {
-            widget: {
-                opponent: "MAVERICK",
-                tournament: "PRACC / 5X5",
-                date: new Date(Date.now() + 86400000).toISOString().slice(0, 16),
-                clubAvg: "22.4"
-            },
+            widget: { opponent: "MAVERICK", tournament: "PRACC / 5X5", date: new Date(Date.now() + 86400000).toISOString().slice(0, 16), clubAvg: "22.4" },
             players: [
                 { nick: "Linsize", role: "Entry Fragger", stats: "22.4 AVG | 1.35 K/D", tg: "https://t.me", img: "" },
                 { nick: "Artem", role: "IGL / Captain", stats: "25.1 AVG | 1.48 K/D", tg: "https://t.me", img: "" },
@@ -341,90 +201,73 @@
                 { nick: "Player 5", role: "Support", stats: "17.2 AVG | 1.12 K/D", tg: "https://t.me", img: "" }
             ],
             matches: [
-                { opponent: "Maverick Mix", score: "13:9", map: "Breeze | Pracc", result: "win" },
-                { opponent: "Team Alpha", score: "13:7", map: "Hanami | Faceit", result: "win" },
-                { opponent: "Zero Gravity", score: "10:13", map: "Rust | VK Cup", result: "loss" }
+                {
+                    opponent: "Maverick Mix", score: "13:9", mapName: "Breeze", tour: "Pracc 5x5", result: "win", screenshot: "",
+                    ourTeam: [{ nick: "Linsize", k: 24, a: 4, d: 12, kd: "2.00" }, { nick: "Artem", k: 22, a: 6, d: 14, kd: "1.57" }],
+                    enemyTeam: [{ nick: "Enemy 1", k: 17, a: 2, d: 19, kd: "0.89" }]
+                }
             ],
-            news: [
-                { date: "06.12.2026", title: "Новый логотип и состав XFORZ TEAM!", text: "Представляем обновленный визуал клуба с силуэтами игроков в фирменных джерси и отслеживанием винрейта." }
-            ],
-            staff: [
-                { nick: "Founder", role: "CEO / Основатель XFORZ", img: "" },
-                { nick: "Manager", role: "Менеджер по пракам и медиа", img: "" }
-            ]
+            news: [{ date: "06.12.2026", title: "Обновление XFORZ TEAM!", text: "Добавлены силуэты игроков в джерси, полоска винрейта и детальный таб K/D для каждого матча." }],
+            staff: [{ nick: "Founder", role: "CEO / Основатель XFORZ", img: "" }, { nick: "Manager", role: "Менеджер по пракам", img: "" }]
         };
 
-        let siteData = JSON.parse(localStorage.getItem('xforzSiteDataV2')) || defaultData;
+        let siteData = JSON.parse(localStorage.getItem('xforzSiteDataV3')) || defaultData;
         let currentFilter = 'all';
 
-        function saveData() {
-            localStorage.setItem('xforzSiteDataV2', JSON.stringify(siteData));
-            renderAll();
-        }
+        function saveData() { localStorage.setItem('xforzSiteDataV3', JSON.stringify(siteData)); renderAll(); }
 
         function renderAll() {
             document.getElementById('nmOpponent').innerText = siteData.widget.opponent;
             document.getElementById('nmTournament').innerText = siteData.widget.tournament;
             document.getElementById('statAvg').innerText = siteData.widget.clubAvg;
 
-            const total = siteData.matches.length;
-            const wins = siteData.matches.filter(m => m.result === 'win').length;
+            const total = siteData.matches.length, wins = siteData.matches.filter(m => m.result === 'win').length;
             const wrPercent = total > 0 ? Math.round((wins / total) * 100) : 0;
             document.getElementById('statTotalMatches').innerText = total;
             document.getElementById('statWinrate').innerText = wrPercent + "%";
             document.getElementById('wrBarFill').style.width = wrPercent + "%";
 
-            document.getElementById('rosterGrid').innerHTML = siteData.players.map(p => {
-                const media = p.img ? `<img src="${p.img}" alt="${p.nick}">` : jerseySilhouetteSVG;
-                return `
+            document.getElementById('rosterGrid').innerHTML = siteData.players.map(p => `
                 <div class="roster-card">
-                    <div class="jersey-stage">${media}</div>
+                    <div class="jersey-stage">${p.img ? `<img src="${p.img}">` : jerseySilhouetteSVG}</div>
                     <div class="card-body">
                         <span class="badge">${p.role}</span>
                         <div class="player-nick">${p.nick}</div>
-                        <div class="stats-mini">
-                            <div><span>Стата:</span> <b>${p.stats}</b></div>
-                            ${p.tg ? `<a href="${p.tg}" target="_blank" class="p-link">TG ↗</a>` : ''}
-                        </div>
+                        <div class="stats-mini"><div><span>Стата:</span> <b>${p.stats}</b></div>${p.tg ? `<a href="${p.tg}" target="_blank" class="p-link">TG ↗</a>` : ''}</div>
                     </div>
-                </div>`;
-            }).join('');
+                </div>`).join('');
 
-            const filtered = currentFilter === 'all' ? siteData.matches : siteData.matches.filter(m => m.result === currentFilter);
+            const filtered = siteData.matches.map((m, idx) => ({ ...m, origIdx: idx })).filter(m => currentFilter === 'all' || m.result === currentFilter);
             document.getElementById('matchesList').innerHTML = filtered.map(m => `
-                <div class="match-row">
-                    <div>
-                        <div class="match-teams">XFORZ <span style="color:var(--accent)">VS</span> ${m.opponent}</div>
-                        <div class="match-meta">${m.map}</div>
+                <div class="match-card-bg" onclick="openMatchModal(${m.origIdx})">
+                    <img src="${mapImages[m.mapName] || 'breeze.jpg'}" class="match-map-img" onerror="this.style.display='none'">
+                    <div class="match-content">
+                        <div>
+                            <div class="match-teams">XFORZ <span style="color:var(--accent)">VS</span> ${m.opponent}</div>
+                            <div class="match-meta">${m.mapName} • ${m.tour}</div>
+                            <div class="match-tap-hint">Нажми для просмотра K/D таба ↗</div>
+                        </div>
+                        <div class="match-score ${m.result === 'win' ? 'score-win' : 'score-loss'}">${m.score}</div>
                     </div>
-                    <div class="match-score ${m.result === 'win' ? 'score-win' : 'score-loss'}">${m.score}</div>
                 </div>`).join('');
 
-            document.getElementById('newsList').innerHTML = siteData.news.map(n => `
-                <div class="news-card">
-                    <div class="news-date">${n.date}</div>
-                    <div class="news-title">${n.title}</div>
-                    <div class="news-text">${n.text}</div>
-                </div>`).join('');
-
-            document.getElementById('staffGrid').innerHTML = siteData.staff.map(s => {
-                const media = s.img ? `<img src="${s.img}" alt="${s.nick}">` : jerseySilhouetteSVG;
-                return `
-                <div class="roster-card">
-                    <div class="jersey-stage">${media}</div>
-                    <div class="card-body">
-                        <span class="badge">STAFF</span>
-                        <div class="player-nick">${s.nick}</div>
-                        <div class="staff-role-text">${s.role}</div>
-                    </div>
-                </div>`;
-            }).join('');
+            document.getElementById('newsList').innerHTML = siteData.news.map(n => `<div class="news-card"><div class="news-date">${n.date}</div><div class="news-title">${n.title}</div><div class="news-text">${n.text}</div></div>`).join('');
+            document.getElementById('staffGrid').innerHTML = siteData.staff.map(s => `<div class="roster-card"><div class="jersey-stage">${s.img ? `<img src="${s.img}">` : jerseySilhouetteSVG}</div><div class="card-body"><span class="badge">STAFF</span><div class="player-nick">${s.nick}</div><div class="staff-role-text">${s.role}</div></div></div>`).join('');
 
             document.getElementById('adminMatchesList').innerHTML = siteData.matches.map((m, i) => `<div class="admin-list-item"><span>vs ${m.opponent} (${m.score})</span><button class="btn-small btn-danger" onclick="delItem('matches', ${i})">Удалить</button></div>`).join('');
             document.getElementById('adminPlayersList').innerHTML = siteData.players.map((p, i) => `<div class="admin-list-item"><span>${p.nick}</span><button class="btn-small btn-danger" onclick="delItem('players', ${i})">Удалить</button></div>`).join('');
             document.getElementById('adminNewsList').innerHTML = siteData.news.map((n, i) => `<div class="admin-list-item"><span>${n.title}</span><button class="btn-small btn-danger" onclick="delItem('news', ${i})">Удалить</button></div>`).join('');
             document.getElementById('adminStaffList').innerHTML = siteData.staff.map((s, i) => `<div class="admin-list-item"><span>${s.nick}</span><button class="btn-small btn-danger" onclick="delItem('staff', ${i})">Удалить</button></div>`).join('');
         }
+
+        function openMatchModal(idx) {
+            const m = siteData.matches[idx];
+            document.getElementById('mdTitle').innerHTML = `XFORZ <span style="color:var(--accent)">${m.score}</span> ${m.opponent}`;
+            const tbl = (t, list) => !list || !list.length ? '' : `<h4 style="color:var(--accent);font-size:12px;margin-top:10px;">${t}</h4><table class="sb-table"><tr><th>Игрок</th><th>K</th><th>A</th><th>D</th><th>K/D</th></tr>${list.map(p => `<tr><td>${p.nick}</td><td>${p.k}</td><td>${p.a}</td><td>${p.d}</td><td class="${parseFloat(p.kd)>=1?'sb-kd-high':'sb-kd-low'}">${p.kd}</td></tr>`).join('')}</table>`;
+            document.getElementById('mdBody').innerHTML = tbl("XFORZ TEAM", m.ourTeam) + tbl(m.opponent, m.enemyTeam) + (m.screenshot ? `<img src="${m.screenshot}" class="sb-screenshot">` : '');
+            document.getElementById('matchDetailModal').classList.add('open');
+        }
+        function closeMatchModal() { document.getElementById('matchDetailModal').classList.remove('open'); }
 
         setInterval(() => {
             const diff = Math.max(0, new Date(siteData.widget.date).getTime() - Date.now());
@@ -437,59 +280,22 @@
         function filterMatches(type, btn) { currentFilter = type; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderAll(); }
         function toggleMenu() { document.getElementById('burgerBtn').classList.toggle('active'); document.getElementById('navDrawer').classList.toggle('open'); document.getElementById('navOverlay').classList.toggle('show'); }
         function switchTab(id, btn) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active'); if (document.getElementById('navDrawer').classList.contains('open')) toggleMenu(); }
-
-        function openAdmin() {
-            if (prompt("Пароль (1234):") === "1234") {
-                document.getElementById('setNmOpp').value = siteData.widget.opponent;
-                document.getElementById('setNmTour').value = siteData.widget.tournament;
-                document.getElementById('setNmDate').value = siteData.widget.date;
-                document.getElementById('setClubAvg').value = siteData.widget.clubAvg;
-                document.getElementById('adminModal').classList.add('open');
-            }
-        }
+        function openAdmin() { if (prompt("Пароль (1234):") === "1234") { document.getElementById('setNmOpp').value = siteData.widget.opponent; document.getElementById('setNmTour').value = siteData.widget.tournament; document.getElementById('setNmDate').value = siteData.widget.date; document.getElementById('setClubAvg').value = siteData.widget.clubAvg; document.getElementById('adminModal').classList.add('open'); } }
         function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
-        function updateWidgets() {
-            siteData.widget = {
-                opponent: document.getElementById('setNmOpp').value || "TBD",
-                tournament: document.getElementById('setNmTour').value || "PRACC",
-                date: document.getElementById('setNmDate').value || siteData.widget.date,
-                clubAvg: document.getElementById('setClubAvg').value || "20.0"
-            };
-            saveData(); alert("Обновлено!");
-        }
+        function updateWidgets() { siteData.widget = { opponent: document.getElementById('setNmOpp').value || "TBD", tournament: document.getElementById('setNmTour').value || "PRACC", date: document.getElementById('setNmDate').value || siteData.widget.date, clubAvg: document.getElementById('setClubAvg').value || "20.0" }; saveData(); alert("Обновлено!"); }
         function addMatch() {
             const opponent = document.getElementById('mOpponent').value.trim(), score = document.getElementById('mScore').value.trim();
             if (!opponent || !score) return alert("Заполни поля");
-            siteData.matches.unshift({ opponent, score, map: document.getElementById('mMap').value.trim() || "Standoff 2", result: document.getElementById('mResult').value });
-            document.getElementById('mOpponent').value = ''; document.getElementById('mScore').value = ''; document.getElementById('mMap').value = ''; saveData();
+            const f = document.getElementById('mScreenFile');
+            const saveM = (scr) => { siteData.matches.unshift({ opponent, score, mapName: document.getElementById('mMapSelect').value, tour: document.getElementById('mTour').value.trim() || "Pracc", result: document.getElementById('mResult').value, ourTeam: parseStatsLines(document.getElementById('mOurStats').value), enemyTeam: parseStatsLines(document.getElementById('mEnemyStats').value), screenshot: scr }); document.getElementById('mOpponent').value = ''; document.getElementById('mScore').value = ''; document.getElementById('mOurStats').value = ''; document.getElementById('mEnemyStats').value = ''; f.value = ''; saveData(); };
+            if (f.files && f.files[0]) { const r = new FileReader(); r.onload = e => saveM(e.target.result); r.readAsDataURL(f.files[0]); } else saveM("");
         }
-        function addPlayer() {
-            const nick = document.getElementById('pNick').value.trim();
-            if (!nick) return alert("Введи ник");
-            siteData.players.push({ nick, role: document.getElementById('pRole').value.trim() || "Rifler", stats: document.getElementById('pAvg').value.trim() || "20.0 AVG", tg: document.getElementById('pTg').value.trim(), img: document.getElementById('pImg').value.trim() });
-            document.getElementById('pNick').value = ''; document.getElementById('pRole').value = ''; document.getElementById('pAvg').value = ''; document.getElementById('pTg').value = ''; document.getElementById('pImg').value = ''; saveData();
-        }
-        function addNews() {
-            const title = document.getElementById('nTitle').value.trim(), text = document.getElementById('nText').value.trim();
-            if (!title || !text) return alert("Заполни поля");
-            siteData.news.unshift({ date: new Date().toLocaleDateString('ru-RU'), title, text });
-            document.getElementById('nTitle').value = ''; document.getElementById('nText').value = ''; saveData();
-        }
-        function addStaff() {
-            const nick = document.getElementById('sNick').value.trim();
-            if (!nick) return alert("Введи имя");
-            siteData.staff.push({ nick, role: document.getElementById('sRole').value.trim() || "Staff", img: document.getElementById('sImg').value.trim() });
-            document.getElementById('sNick').value = ''; document.getElementById('sRole').value = ''; document.getElementById('sImg').value = ''; saveData();
-        }
-        function delItem(key, i) { siteData[key].splice(i, 1); saveData(); }
-        function resetData() { if (confirm("Сбросить всё?")) { localStorage.removeItem('xforzSiteDataV2'); location.reload(); } }
-        function exportHTML() {
-            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-            html = html.replace(/const defaultData = [\s\S]*?;\n/, "const defaultData = " + JSON.stringify(siteData, null, 4) + ";\n");
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-            a.download = "index.html"; a.click();
-        }
+        function addPlayer() { const nick = document.getElementById('pNick').value.trim(); if (!nick) return; siteData.players.push({ nick, role: document.getElementById('pRole').value.trim() || "Rifler", stats: document.getElementById('pAvg').value.trim() || "20.0 AVG", tg: document.getElementById('pTg').value.trim(), img: document.getElementById('pImg').value.trim() }); document.getElementById('pNick').value = ''; saveData(); }
+        function addNews() { const title = document.getElementById('nTitle').value.trim(), text = document.getElementById('nText').value.trim(); if (!title || !text) return; siteData.news.unshift({ date: new Date().toLocaleDateString('ru-RU'), title, text }); document.getElementById('nTitle').value = ''; document.getElementById('nText').value = ''; saveData(); }
+        function addStaff() { const nick = document.getElementById('sNick').value.trim(); if (!nick) return; siteData.staff.push({ nick, role: document.getElementById('sRole').value.trim() || "Staff", img: "" }); document.getElementById('sNick').value = ''; saveData(); }
+        function delItem(k, i) { siteData[k].splice(i, 1); saveData(); }
+        function resetData() { if (confirm("Сбросить?")) { localStorage.removeItem('xforzSiteDataV3'); location.reload(); } }
+        function exportHTML() { let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; html = html.replace(/const defaultData = [\s\S]*?;\n/, "const defaultData = " + JSON.stringify(siteData, null, 4) + ";\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = "index.html"; a.click(); }
         renderAll();
     </script>
 </body>
